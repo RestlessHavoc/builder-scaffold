@@ -1,70 +1,701 @@
-/* Design tokens */
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
 :root {
-  --color-background: #0B0B0B;
-  --color-text: #FAFAE5;
-  --color-text-muted: rgba(250, 250, 229, 0.9);
-  --color-border: rgba(250, 250, 229, 0.5);
-  --color-button-background: rgba(250, 250, 229, 0.1);
-
+    --color-background: #0B0B0B;
+    --color-surface: #111111;
+    --color-surface-2: #181818;
+    --color-text: #FAFAE5;
+    --color-text-muted: rgba(250, 250, 229, 0.55);
+    --color-border: rgba(250, 250, 229, 0.15);
+    --color-border-strong: rgba(250, 250, 229, 0.35);
+    --color-gold: #C9A84C;
+    --color-gold-dim: rgba(201, 168, 76, 0.2);
+    --color-button-bg: rgba(250, 250, 229, 0.08);
+    --color-active: rgba(201, 168, 76, 0.15);
+    --radius: 4px;
 }
 
-* {
-  box-sizing: border-box;
-}
+/* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: "Favorit", "ABC Favorit Mono", monospace;
-  font-weight: 300;
-  font-size: 16px;
-  line-height: 150%;
-  letter-spacing: -0.02em;
-  color: var(--color-text);
-  background-color: var(--color-background);
-  margin: 0;
+    font-family: "Favorit", "ABC Favorit Mono", monospace;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+    background-color: var(--color-background);
 }
 
-/* Header (e.g. Wallet Status) */
 h1, h2, h3, h4, h5, h6 {
-  font-family: "Frontier Disket Mono", "Fronter Disket Mono", monospace;
-  font-weight: 400; /* Regular */
-  color: var(--color-text);
-  line-height: 120%;
+    font-family: "Frontier Disket Mono", "Favorit", monospace;
+    font-weight: 400;
+    color: var(--color-text);
+    line-height: 1.2;
 }
 
-h3 {
-  font-size: 2rem;
-}
+p { color: var(--color-text-muted); margin-bottom: 12px; }
+p:last-child { margin-bottom: 0; }
 
-/* Body text inheritance for containers */
-p, span, label, .body-text {
-  font-family: "Favorit", "ABC Favorit Mono", "Favorit Mono", monospace;
-  font-weight: 300;
-  font-size: 1rem;
-  margin: 0 0 8px 0;
-  letter-spacing: -0.02em;
-  color: var(--color-text);
+input {
+    font-family: inherit;
+    font-size: 13px;
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    width: 100%;
+    outline: none;
+    transition: border-color 0.15s;
 }
-
-/* Dotted / subtle borders (Punktalína) */
-.border-subtle {
-  border-color: var(--color-border);
-}
+input:focus { border-color: var(--color-gold); }
+input::placeholder { color: var(--color-text-muted); }
+input:disabled { opacity: 0.4; cursor: not-allowed; }
 
 button {
-  font-family: "Frontier Disket Mono", monospace;
-  font-weight: 300;
-  font-size: 16px;
-  line-height: 150%;
-  letter-spacing: -0.02em;
-  background-color: var(--color-button-background);
-  border: none;
-  padding: 10px 20px;
-  border-radius: 5px;
+    font-family: "Frontier Disket Mono", monospace;
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    border: none;
+    border-radius: var(--radius);
+    padding: 10px 20px;
+    transition: background 0.15s, opacity 0.15s;
 }
 
 .divider {
-  margin-top: 20px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--color-border);
-  height: 1px;
+    margin: 20px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* ═══════════════════════════════════════════
+   APP SHELL
+═══════════════════════════════════════════ */
+.app-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── HEADER ── */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    background: rgba(11, 11, 11, 0.95);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.header-sigil {
+    font-size: 28px;
+    color: var(--color-gold);
+    line-height: 1;
+    animation: spin-slow 20s linear infinite;
+}
+
+@keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.header-title {
+    font-family: "Frontier Disket Mono", monospace;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    color: var(--color-gold);
+}
+
+.header-subtitle {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+    margin-top: 2px;
+}
+
+.wallet-btn {
+    background: var(--color-button-bg);
+    color: var(--color-text);
+    border: 1px solid var(--color-border-strong);
+    padding: 8px 18px;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+}
+.wallet-btn:hover { background: var(--color-gold-dim); border-color: var(--color-gold); }
+
+/* ── HERO ── */
+.hero-banner {
+    padding: 48px 32px 40px;
+    border-bottom: 1px solid var(--color-border);
+    background: linear-gradient(180deg, rgba(201,168,76,0.04) 0%, transparent 100%);
+}
+
+.hero-content { max-width: 860px; }
+
+.hero-title {
+    font-size: clamp(24px, 4vw, 40px);
+    letter-spacing: 0.04em;
+    color: var(--color-gold);
+    margin-bottom: 16px;
+}
+
+.hero-desc {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    max-width: 640px;
+    margin-bottom: 28px;
+}
+.hero-desc strong { color: var(--color-text); font-weight: 500; }
+
+.hero-rates {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.hero-rate {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 10px 16px;
+}
+
+.hero-rate-in { color: var(--color-text-muted); font-size: 13px; }
+.hero-rate-arrow { color: var(--color-gold); font-size: 14px; }
+.hero-rate-out { color: var(--color-text); font-size: 13px; font-weight: 500; }
+.hero-rate-divider { display: none; }
+
+/* ── MAIN LAYOUT ── */
+.app-divider {
+    border-bottom: 1px solid var(--color-border);
+    margin: 0;
+}
+
+.app-main {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    flex: 1;
+    min-height: 0;
+}
+
+.app-sidebar {
+    padding: 28px 24px;
+    border-right: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.app-content {
+    padding: 28px 32px;
+}
+
+/* ── FOOTER ── */
+.app-footer {
+    padding: 16px 32px;
+    border-top: 1px solid var(--color-border);
+    font-size: 12px;
+    color: var(--color-text-muted);
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.footer-gold { color: var(--color-gold); }
+
+/* ═══════════════════════════════════════════
+   SHARED UTILITIES
+═══════════════════════════════════════════ */
+.section-label {
+    font-family: "Frontier Disket Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--color-gold);
+    margin-bottom: 8px;
+}
+
+.section-subtitle {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    margin-bottom: 16px;
+}
+
+/* ── BUTTONS ── */
+.action-btn {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    border-radius: var(--radius);
+    margin-top: 12px;
+}
+.action-btn--active {
+    background: var(--color-gold-dim);
+    color: var(--color-gold);
+    border: 1px solid var(--color-gold);
+}
+.action-btn--active:hover { background: rgba(201,168,76,0.3); }
+.action-btn--gold {
+    background: var(--color-gold);
+    color: #111;
+    border: 1px solid var(--color-gold);
+    font-weight: 600;
+}
+.action-btn--gold:hover { background: #e0bd5c; }
+.action-btn--disabled {
+    background: var(--color-button-bg);
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* ═══════════════════════════════════════════
+   CHAPTER SELECTOR
+═══════════════════════════════════════════ */
+.chapter-selector { width: 100%; }
+
+.chapter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.chapter-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius);
+    padding: 10px 10px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.15s, background 0.15s;
+    width: 100%;
+}
+.chapter-card:hover:not(.chapter-card--disabled) {
+    background: var(--color-surface-2);
+    border-color: var(--color-border-strong);
+}
+.chapter-card--selected {
+    background: var(--color-gold-dim) !important;
+    border-color: var(--color-gold) !important;
+    border-left-color: inherit !important;
+}
+.chapter-card--disabled { opacity: 0.25; cursor: default; }
+
+.chapter-color-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.chapter-card-name {
+    font-family: "Frontier Disket Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    color: var(--color-text);
+    line-height: 1.3;
+}
+
+.chapter-card-motto {
+    font-size: 10px;
+    color: var(--color-text-muted);
+    font-style: italic;
+    line-height: 1.4;
+    margin-top: 2px;
+}
+
+.pledge-confirm {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    background: var(--color-gold-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: var(--radius);
+    font-size: 13px;
+}
+.pledge-confirm-text { color: var(--color-text); }
+.pledge-warning { font-size: 11px; color: var(--color-gold); }
+
+.pledge-btn { margin-top: 12px; }
+
+.pledge-cta {
+    padding: 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.connect-prompt {
+    padding: 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+/* ═══════════════════════════════════════════
+   ACTION PANEL
+═══════════════════════════════════════════ */
+.action-panel { width: 100%; }
+
+.tab-bar {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 0;
+}
+
+.tab-btn {
+    background: none;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    padding: 10px 20px;
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.15s, border-color 0.15s;
+}
+.tab-btn:hover { color: var(--color-text); }
+.tab-btn--active {
+    color: var(--color-gold);
+    border-bottom-color: var(--color-gold);
+}
+
+.tab-content { display: flex; flex-direction: column; gap: 16px; }
+.tab-intro { font-size: 13px; color: var(--color-text-muted); }
+
+.chapter-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 13px;
+}
+.chapter-badge-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%; flex-shrink: 0;
+}
+
+.pledge-prompt {
+    padding: 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.pledge-prompt .action-btn { margin-top: 0; }
+
+/* ACTION CARD */
+.action-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    transition: border-color 0.15s;
+}
+.action-card:hover { border-color: var(--color-border-strong); }
+
+.action-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.action-card-title {
+    font-family: "Frontier Disket Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--color-text);
+}
+
+.action-card-exchange {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+.exchange-cost { font-size: 12px; color: var(--color-text-muted); }
+.exchange-arrow { color: var(--color-gold); }
+.exchange-reward { font-size: 12px; color: var(--color-gold); font-weight: 500; }
+
+.action-card-desc { font-size: 12px; color: var(--color-text-muted); margin-bottom: 0; }
+
+.action-status-msg {
+    font-size: 11px;
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 6px 10px;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.action-status-msg::before { content: "ℹ"; color: var(--color-gold); }
+
+/* REDEEM RATES */
+.redeem-rates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.redeem-rate-card {
+    padding: 14px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+.redeem-rate-label {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    margin-bottom: 6px;
+    font-family: "Frontier Disket Mono", monospace;
+}
+.redeem-rate-value {
+    font-size: 13px;
+    color: var(--color-gold);
+}
+
+/* OFFERING CARD */
+.offering-card {
+    border-left: 3px solid rgba(201,168,76,0.5);
+}
+.offering-note {
+    font-style: italic;
+    color: rgba(250,250,229,0.4) !important;
+}
+.offering-note::before { content: "⚔" !important; }
+
+/* GIFT PANEL */
+.gift-panel { border-color: rgba(201,168,76,0.25); }
+.gift-inputs { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+
+/* ═══════════════════════════════════════════
+   TOKEN WALLET
+═══════════════════════════════════════════ */
+.token-wallet { width: 100%; }
+
+.token-section { margin-bottom: 4px; }
+
+.token-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.token-section-title {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    font-family: "Frontier Disket Mono", monospace;
+}
+.token-section-count {
+    font-size: 11px;
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    padding: 2px 8px;
+    color: var(--color-text-muted);
+}
+
+.token-list { display: flex; flex-direction: column; gap: 6px; }
+
+.token-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius);
+    padding: 10px 12px;
+}
+.token-card-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%; flex-shrink: 0;
+}
+.token-card-info { flex: 1; min-width: 0; }
+.token-card-name { font-size: 12px; color: var(--color-text); }
+.token-card-id { font-size: 10px; color: var(--color-text-muted); margin-top: 2px; }
+.token-card-type {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--color-gold);
+    font-family: "Frontier Disket Mono", monospace;
+}
+
+.token-empty {
+    padding: 20px 16px;
+    background: var(--color-surface);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius);
+    text-align: center;
+}
+.token-empty-icon { font-size: 20px; color: var(--color-border-strong); margin-bottom: 6px; }
+.token-empty-label { font-size: 12px; color: var(--color-text-muted); margin-bottom: 4px; }
+.token-empty-hint { font-size: 11px; color: rgba(250,250,229,0.35); }
+
+.token-divider {
+    border-bottom: 1px solid var(--color-border);
+    margin: 14px 0;
+}
+
+/* ═══════════════════════════════════════════
+   RANK CARD
+═══════════════════════════════════════════ */
+.rank-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--rank-color, var(--color-gold));
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rank-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2px;
+}
+.rank-card-header .section-label { margin-bottom: 0; }
+
+.rank-tier-badge {
+    font-family: "Frontier Disket Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border: 1px solid;
+    border-radius: 999px;
+}
+
+.rank-name {
+    font-family: "Frontier Disket Mono", monospace;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    color: var(--color-text);
+    line-height: 1.2;
+}
+
+.rank-desc {
+    font-size: 11px;
+    color: var(--color-text-muted);
+}
+
+.rank-chapter-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--color-text-muted);
+}
+.rank-chapter-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.rank-chapter-name { color: var(--color-text); }
+
+.rank-progress-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.rank-progress-bar {
+    height: 4px;
+    background: rgba(250,250,229,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.rank-progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.4s ease;
+}
+
+.rank-progress-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+}
+.rank-score { color: var(--color-text-muted); }
+.rank-score strong { color: var(--color-text); }
+.rank-next-label { color: var(--color-text-muted); }
+.rank-max-label {
+    font-family: "Frontier Disket Mono", monospace;
+    font-size: 10px;
+    color: var(--color-gold);
+    letter-spacing: 0.06em;
+}
+
+.rank-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    margin-top: 4px;
+}
+.rank-breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+}
+.rank-breakdown-label { color: var(--color-text-muted); }
+.rank-breakdown-value { color: var(--color-text-muted); }
+.rank-breakdown-value strong { color: var(--color-gold); }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .app-main { grid-template-columns: 1fr; }
+    .app-sidebar { border-right: none; border-bottom: 1px solid var(--color-border); }
+    .chapter-grid { grid-template-columns: 1fr 1fr; }
+    .action-card-header { flex-direction: column; }
+    .redeem-rates { grid-template-columns: 1fr; }
+    .hero-banner { padding: 28px 20px; }
+    .app-header { padding: 12px 20px; }
+    .app-content { padding: 20px; }
 }
