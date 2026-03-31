@@ -55,6 +55,12 @@ async function main() {
             options: { showEffects: true, showObjectChanges: true },
         });
 
+        if (result.$kind === "FailedTransaction") {
+            throw new Error(
+                result.FailedTransaction.status.error?.message ?? "Chapter registration failed",
+            );
+        }
+
         console.log(`\nFor the Emperor and the ${chapterName(chapterId)}!`);
         console.log("Transaction digest:", result.digest);
     } catch (error) {
