@@ -13,7 +13,15 @@
     "authorise-storage-unit-extension": "tsx ts-scripts/smart_gate_extension/authorise-storage-unit-extension.ts",
     "issue-tribe-jump-permit": "tsx ts-scripts/smart_gate_extension/issue-tribe-jump-permit.ts",
     "jump-with-permit": "tsx ts-scripts/smart_gate_extension/jump-with-permit.ts",
-    "collect-corpse-bounty": "tsx ts-scripts/smart_gate_extension/collect-corpse-bounty.ts"
+    "collect-corpse-bounty": "tsx ts-scripts/smart_gate_extension/collect-corpse-bounty.ts",
+    "cs:configure-rules": "tsx ts-scripts/chapter_storage/configure-rules.ts",
+    "cs:authorise-charity-storage": "tsx ts-scripts/chapter_storage/authorise-charity-storage.ts",
+    "cs:register-chapter": "tsx ts-scripts/chapter_storage/register-chapter.ts",
+    "cs:deposit-feral-data": "tsx ts-scripts/chapter_storage/deposit-feral-data.ts",
+    "cs:donate-feral-data": "tsx ts-scripts/chapter_storage/donate-feral-data.ts",
+    "cs:deposit-mummified-clones": "tsx ts-scripts/chapter_storage/deposit-mummified-clones.ts",
+    "cs:redeem-coin": "tsx ts-scripts/chapter_storage/redeem-coin.ts",
+    "cs:redeem-gene-seed": "tsx ts-scripts/chapter_storage/redeem-gene-seed.ts"
   },
   "dependencies": {
     "@mysten/sui": "^2.0.0",
